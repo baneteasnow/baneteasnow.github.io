@@ -3,7 +3,7 @@ layout: post
 category: book
 title: "Women Who Love Too Much | Robin Norwood (Kitap)"
 kitap: "Women Who Love Too Much"
-tr: "Duygusal Miras - Bir Terapist, Danışanları ve Kalıtsal Aile Travmaları"
+tr: "Aşırı Seven Kadınlar"
 yazar: "Robin Norwood"
 yil: "2019"
 sayfa: "328"
