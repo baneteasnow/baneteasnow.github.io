@@ -1,0 +1,63 @@
+---
+layout: page
+title: Time Allocation Planner
+permalink: /time-allocation.html
+published: true
+---
+
+<div class="time-planner"><p>Make time for what matters.</p><label for="title">Plan title</label><input id="title" value="Weekly Learning Budget"><div class="fields"><div><label for="hours">Hours</label><input id="hours" type="number" min="0" max="10000" step="1" value="10"></div><div><label for="minutes">Minutes</label><input id="minutes" type="number" min="0" max="59" step="1" value="30"></div></div><div id="tasks"></div><div class="actions"><button id="add">+ Add activity</button><button id="equal">Distribute equally</button></div><section class="summary"><div class="brand">YOUR TIME ALLOCATION</div><h2 id="plan"></h2><div class="big" id="total"></div><div class="bar" id="bar"></div><table><thead><tr><th>Activity</th><th>Time</th><th>Share</th></tr></thead><tbody id="rows"></tbody></table></section><div class="actions"><button id="png">Save PNG</button><button id="jpg">Save JPG</button><button id="copy">Copy plan</button></div><p class="status" id="status" role="status"></p></div>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap");
+.time-planner, .time-planner *{box-sizing:border-box}
+.time-planner{margin:0;background:#fff;color:#292724;font:15px "DM Sans",sans-serif}
+.time-planner{max-width:680px;margin:auto;padding:48px 24px 60px}
+.time-planner h1, .time-planner h2{font-family:"EB Garamond",Georgia,serif;font-weight:600}
+.time-planner h1{font-size:36px;font-style:italic;margin:12px 0}
+.time-planner h2{font-size:25px;margin:12px 0}
+.time-planner p{color:#77716c}
+.time-planner small, .time-planner label{color:#77716c}
+.time-planner label{display:block;font-size:12px;margin-bottom:6px}
+.time-planner input, .time-planner button{font:inherit;color:inherit}
+.time-planner input:not([type=range]){width:100%;min-width:0;border:1px solid #e8e4df;padding:10px;background:white;border-radius:4px}
+.time-planner button{background:white;border:1px solid #d8d0c8;border-radius:4px;padding:9px 14px;cursor:pointer}
+.time-planner button:hover{background:#f3f0ec}
+.time-planner button:focus-visible, .time-planner input:focus-visible{outline:2px solid #9a8878;outline-offset:2px}
+.time-planner .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.time-planner .task{padding:16px 0;border-bottom:1px solid #e8e4df}
+.time-planner .line{display:flex;align-items:center;gap:10px}
+.time-planner .line input{flex:1}
+.time-planner .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.time-planner .duration{white-space:nowrap;font-variant-numeric:tabular-nums}
+.time-planner .remove{border:0;padding:8px;color:#77716c}
+.time-planner input[type=range]{width:100%;accent-color:#9a8878;margin:12px 0 0}
+.time-planner .actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.time-planner .summary{border-top:1px solid #e8e4df;padding-top:20px;margin-top:28px}
+.time-planner .big{font:42px "EB Garamond",Georgia,serif;margin:8px 0}
+.time-planner .bar{display:flex;height:12px;overflow:hidden;border-radius:3px;background:#f3f0ec;margin:16px 0}
+.time-planner table{width:100%;border-collapse:collapse;table-layout:fixed}
+.time-planner td, .time-planner th{text-align:left;padding:12px 0;border-bottom:1px solid #e8e4df;overflow-wrap:anywhere}
+.time-planner td:first-child, .time-planner th:first-child{width:60%;padding-right:10px}
+.time-planner td:not(:first-child), .time-planner th:not(:first-child){text-align:right}
+.time-planner th{font-size:12px;color:#77716c;font-weight:400}
+.time-planner .brand{font-size:11px;letter-spacing:2px;color:#9a8878}
+.time-planner .status{min-height:20px;font-size:12px}
+@media(max-width:420px){.time-planner{padding:28px 16px}
+.time-planner h1{font-size:30px}
+.time-planner .line{gap:6px}
+.time-planner .duration{font-size:12px}
+.time-planner .remove{padding:6px}}
+.time-planner {padding:0 0 40px; width:100%; min-width:0;}
+.time-planner table, .time-planner td, .time-planner th {border:0; border-bottom:1px solid #e8e4df;}
+.time-planner p.status {margin:0;}
+.time-planner h2 {font-family: "EB Garamond", Georgia, serif; font-size:25px; margin:12px 0;}
+.time-planner button {line-height:1.4;}
+
+</style>
+<script>
+(()=>{
+
+const $=id=>document.querySelector(".time-planner").querySelector("#"+id), colors=['#91B3A1','#94ADC5','#B5A3C5','#D2B48C','#C69D96','#A9B5BA','#B8BA91'];let tasks=[{name:'Spanish Tutor',weight:5},{name:'Coding Mentor',weight:6},{name:'Thinking & Writing Lab',weight:6},{name:'Monthly Deep Dive',weight:4}];try{let s=JSON.parse(localStorage.getItem('n52b-time-v1'));if(s&&Array.isArray(s.tasks)&&s.tasks.length){tasks=s.tasks;for(let k of ['title','hours','minutes'])$(k).value=s[k]}}catch(e){}const fmt=m=>`${Math.floor(m/60)}h${m%60?' '+m%60+'m':''}`;function data(){let total=Math.max(0,Math.min(600059,Math.floor((Math.max(0,Number($('hours').value)||0))*60+Math.max(0,Number($('minutes').value)||0))));let sum=tasks.reduce((a,t)=>a+t.weight,0),raw=tasks.map(t=>total*(sum?t.weight/sum:1/tasks.length)),v=raw.map(Math.floor),order=raw.map((_,i)=>i).sort((a,b)=>(raw[b]-v[b])-(raw[a]-v[a]));let left=total-v.reduce((a,b)=>a+b,0);for(let i=0;i<left;i++)v[order[i]]++;return {total,v}}function el(tag,txt,cls){let e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}function renderTasks(){ $('tasks').replaceChildren();tasks.forEach((t,i)=>{let wrap=el('div',undefined,'task'),line=el('div',undefined,'line'),dot=el('span',undefined,'dot');dot.style.background=colors[i%colors.length];let input=el('input');input.value=t.name;input.setAttribute('aria-label','Activity '+(i+1));input.oninput=()=>{t.name=input.value;update()};let time=el('span','','duration');time.id='duration'+i;let remove=el('button','×','remove');remove.setAttribute('aria-label','Remove activity '+(i+1));remove.disabled=tasks.length===1;remove.onclick=()=>{tasks.splice(i,1);renderTasks();update()};line.append(dot,input,time,remove);let range=el('input');range.type='range';range.min=0;range.max=12;range.step=1;range.value=t.weight;range.setAttribute('aria-label','Relative weight of activity '+(i+1));range.oninput=()=>{t.weight=Number(range.value);update()};wrap.append(line,range);$('tasks').append(wrap)})}function update(){let {total,v}=data();$('plan').textContent=$('title').value||'Time allocation';$('total').textContent=fmt(total);$('bar').replaceChildren();$('rows').replaceChildren();tasks.forEach((t,i)=>{let share=total?v[i]/total*100:0;$('duration'+i).textContent=fmt(v[i]);let seg=el('div');seg.style.width=share+'%';seg.style.background=colors[i%colors.length];$('bar').append(seg);let row=el('tr');row.append(el('td',t.name||'Untitled activity'),el('td',fmt(v[i])),el('td',share.toFixed(1)+'%'));$('rows').append(row)});try{localStorage.setItem('n52b-time-v1',JSON.stringify({tasks,title:$('title').value,hours:$('hours').value,minutes:$('minutes').value}))}catch(e){}}$('add').onclick=()=>{tasks.push({name:'New activity',weight:5});renderTasks();update()};$('equal').onclick=()=>{tasks.forEach(t=>t.weight=5);renderTasks();update()};for(let k of ['title','hours','minutes'])$(k).oninput=update;$('copy').onclick=async()=>{let {total,v}=data();try{await navigator.clipboard.writeText($('plan').textContent+'\n'+tasks.map((t,i)=>t.name+': '+fmt(v[i])).join('\n')+'\nTotal: '+fmt(total));$('status').textContent='Copied.'}catch(e){$('status').textContent='Clipboard unavailable in this browser.'}};
+function lines(ctx,s,w){let out=[],line='';for(let ch of s){if(ctx.measureText(line+ch).width>w&&line){out.push(line);line=''}line+=ch}out.push(line);return out}async function save(type){await document.fonts.ready;let {total,v}=data(),c=document.createElement('canvas'),ctx=c.getContext('2d');ctx.font='24px "DM Sans", sans-serif';let names=tasks.map(t=>lines(ctx,t.name||'Untitled activity',550));ctx.font='italic 44px "EB Garamond", Georgia';let titles=lines(ctx,$('plan').textContent,900);let top=90+titles.length*54, height=top+190+names.reduce((s,a)=>s+Math.max(64,a.length*30+24),0)+55;c.width=2000;c.height=height*2;ctx.scale(2,2);ctx.fillStyle='#fff';ctx.fillRect(0,0,1000,height);ctx.fillStyle='#9A8878';ctx.font='16px "DM Sans", sans-serif';ctx.fillText('NEXT52BOOKS · TIME ALLOCATION',50,48);ctx.fillStyle='#292724';ctx.font='italic 44px "EB Garamond", Georgia';titles.forEach((t,i)=>ctx.fillText(t,50,95+i*54));ctx.font='52px "EB Garamond", Georgia';ctx.fillText(fmt(total),50,top+45);let x=50;ctx.fillStyle='#F3F0EC';ctx.fillRect(x,top+70,900,14);v.forEach((m,i)=>{let w=total?900*m/total:0;ctx.fillStyle=colors[i%colors.length];ctx.fillRect(x,top+70,w,14);x+=w});let y=top+130;ctx.font='24px "DM Sans", sans-serif';names.forEach((ls,i)=>{let h=Math.max(64,ls.length*30+24);ctx.fillStyle=colors[i%colors.length];ctx.beginPath();ctx.arc(57,y+8,7,0,Math.PI*2);ctx.fill();ctx.fillStyle='#292724';ls.forEach((l,j)=>ctx.fillText(l,77,y+16+j*30));ctx.textAlign='right';ctx.fillText(fmt(v[i]),800,y+16);ctx.fillStyle='#77716C';ctx.fillText((total?v[i]/total*100:0).toFixed(1)+'%',950,y+16);ctx.textAlign='left';ctx.strokeStyle='#E8E4DF';ctx.beginPath();ctx.moveTo(50,y+h-14);ctx.lineTo(950,y+h-14);ctx.stroke();y+=h});c.toBlob(blob=>{if(!blob){$('status').textContent='Image export failed.';return}let a=el('a');a.href=URL.createObjectURL(blob);a.download='time-allocation.'+(type==='image/png'?'png':'jpg');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},type,.95)}$('png').onclick=()=>save('image/png');$('jpg').onclick=()=>save('image/jpeg');renderTasks();update();
+
+})();
+</script>
