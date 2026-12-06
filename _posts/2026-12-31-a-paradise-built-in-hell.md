@@ -10,9 +10,9 @@ sayfa: "480"
 goodreads: "https://www.goodreads.com/book/show/6444492-a-paradise-built-in-hell"
 description: ""
 eng: ""
-last_modified_at: 2026-11-30
+last_modified_at: 2026-12-31
 published: false
-posted: 2026-11-30
+posted: 2026-12-31
 tag: "SocietyCulture"
 reread: "no"
 rating: "3"
