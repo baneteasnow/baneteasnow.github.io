@@ -1,11 +1,11 @@
 ---
 layout: page
 title: şimdi okuduğum kitaplar
-last_modified_at: 2026-11-22
+last_modified_at: 2026-12-06
 published: true
 read: 60
 # Kitap sayısını değiştirirsen bu değeri de güncelle.
-book_count: 5
+book_count: 7
 
 # Kapak için isteğe bağlı: cover1: "/assets/now/dosya.jpg"
 # 1
@@ -48,6 +48,22 @@ sayfa5: 480
 format5: reading as a book
 pageread5: 1
 cover5: "/assets/now/a-paradise-built-in-hell.jpg"
+# 6
+booktitle6: ""
+bookyear6: 
+author6: ""
+sayfa6: 
+format6: reading as a book
+pageread6: 1
+cover6: "/assets/now/.jpg"
+# 7
+booktitle7: ""
+bookyear7: 
+author7: ""
+sayfa7: 
+format7: reading as a book
+pageread7: 1
+cover7: "/assets/now/.jpg"
 ---
 
 {% include now-reading-styles.html %}
