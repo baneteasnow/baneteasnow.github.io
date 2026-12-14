@@ -5,7 +5,7 @@ last_modified_at: 2026-12-14
 published: true
 read: 60
 # Kitap sayısını değiştirirsen bu değeri de güncelle.
-book_count: 7
+book_count: 8
 
 # Kapak için isteğe bağlı: cover1: "/assets/now/dosya.jpg"
 # 1
@@ -49,21 +49,29 @@ format5: reading as a book
 pageread5: 1
 cover5: "/assets/now/a-paradise-built-in-hell.jpg"
 # 6
-booktitle6: ""
-bookyear6: 
-author6: ""
-sayfa6: 
+booktitle6: "Gerçek Adım Elisabeth"
+bookyear6: 2026
+author6: "Adele Yon"
+sayfa6: 304
 format6: reading as a book
 pageread6: 1
 cover6: "/assets/now/gercek-adim-elisabeth.jpg"
 # 7
-booktitle7: ""
-bookyear7: 
-author7: ""
-sayfa7: 
+booktitle7: "Out on a Limb"
+bookyear7: 2020
+author7: "Shirley Maclaine"
+sayfa7: 408
 format7: reading as a book
 pageread7: 1
-cover7: "/assets/now/.jpg"
+cover7: "/assets/now/out-on-a-limb.jpg"
+# 8
+booktitle7: "Selling Sexy"
+bookyear7: 2026
+author7: "Lauren Sherman, Chantal Fernandez"
+sayfa7: 426
+format7: reading as a book
+pageread7: 1
+cover7: "/assets/now/selling-sexy.jpg"
 ---
 
 {% include now-reading-styles.html %}
