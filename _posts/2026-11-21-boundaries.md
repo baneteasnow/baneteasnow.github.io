@@ -15,7 +15,7 @@ published: true
 posted: 2026-11-21
 tag: "PsychologyMentalLife"
 reread: "no"
-num: "616"
+num: "617"
 updated: "yes"
 image: "/assets/new/boundaries.jpg"
 ---

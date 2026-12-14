@@ -1,7 +1,7 @@
 ---
 layout: page
 title: şimdi okuduğum kitaplar
-last_modified_at: 2026-12-06
+last_modified_at: 2026-12-14
 published: true
 read: 60
 # Kitap sayısını değiştirirsen bu değeri de güncelle.
@@ -55,7 +55,7 @@ author6: ""
 sayfa6: 
 format6: reading as a book
 pageread6: 1
-cover6: "/assets/now/.jpg"
+cover6: "/assets/now/gercek-adim-elisabeth.jpg"
 # 7
 booktitle7: ""
 bookyear7: 
