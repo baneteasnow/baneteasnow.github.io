@@ -1,0 +1,25 @@
+---
+layout: default
+title: Weekly Affirmation
+description: A mindful affirmation for every week of the year.
+permalink: /affirmations.html
+---
+<link rel="stylesheet" href="{{ '/assets/css/n52b-affirmations.css' | relative_url }}">
+<section class="n52b-affirmations n52b-affirmations--weekly" data-affirmation-page="weekly">
+  <header class="n52b-a-header">
+    <h1>Weekly Affirmation</h1>
+    <a class="n52b-a-link" href="{{ '/affirmations-all.html' | relative_url }}">View all 52 affirmations <span aria-hidden="true">→</span></a>
+  </header>
+  <article class="n52b-a-card" aria-live="polite" aria-atomic="true">
+    <div class="n52b-a-meta">
+      <span id="n52b-week-label">This week</span>
+      <span id="n52b-week-dates"></span>
+    </div>
+    <blockquote id="n52b-affirmation-text">Loading your weekly affirmation…</blockquote>
+    <p class="n52b-a-week-note" id="n52b-week-note" hidden></p>
+  </article>
+  <p class="n52b-a-source">A personal adaptation of Intelligent Change’s Mindful Affirmations.</p>
+  <noscript><p>Enable JavaScript to see this week’s affirmation, or <a href="{{ '/affirmations-all.html' | relative_url }}">browse the full collection</a>.</p></noscript>
+  <script type="application/json" id="n52b-affirmation-data">{{ site.data.affirmations | jsonify }}</script>
+</section>
+<script src="{{ '/assets/js/n52b-affirmations.js' | relative_url }}" defer></script>

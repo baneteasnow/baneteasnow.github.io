@@ -1,0 +1,96 @@
+/* Scoped styles: leave the existing Next52Books layout and navigation alone. */
+.n52b-affirmations {
+  --a-ink: #242721;
+  --a-muted: #64665f;
+  --a-paper: #f4f2e9;
+  --a-line: #d9d8ce;
+  --a-accent: #59674a;
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 32px);
+}
+.n52b-affirmations *, .n52b-affirmations *::before, .n52b-affirmations *::after { box-sizing: border-box; }
+.n52b-affirmations [hidden] { display: none !important; }
+.n52b-a-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.n52b-affirmations .n52b-a-header h1 {
+  margin: 0;
+  font: 500 clamp(25px, 4.4vw, 37px)/1.2 Georgia, 'Times New Roman', serif;
+  color: inherit;
+}
+.n52b-a-link {
+  font-size: 0.88rem;
+  text-underline-offset: .25em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  color: inherit;
+  white-space: normal;
+}
+.n52b-a-link:focus-visible { outline: 2px solid var(--a-accent); outline-offset: 5px; }
+.n52b-a-card {
+  background: var(--a-paper);
+  color: var(--a-ink);
+  border: 1px solid var(--a-line);
+  border-radius: 4px;
+  padding: clamp(24px, 6vw, 54px);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+.n52b-a-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  justify-content: space-between;
+  color: var(--a-muted);
+  font-size: .78rem;
+  letter-spacing: .065em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+.n52b-affirmations .n52b-a-card blockquote {
+  border: 0;
+  padding: 0;
+  background: none;
+  margin: clamp(24px, 6vw, 55px) auto;
+  max-width: 620px;
+  font: 400 clamp(28px, 5vw, 43px)/1.42 Georgia, 'Times New Roman', serif;
+  text-align: center;
+  overflow-wrap: break-word;
+  color: var(--a-ink);
+}
+.n52b-a-week-note { margin: 0; text-align: center; font-size: .8rem; color: var(--a-muted); }
+.n52b-a-source { font-size: .75rem; opacity: .75; margin-top: 22px; }
+.n52b-affirmations .n52b-a-list { margin: 0; padding: 0; list-style: none; }
+.n52b-a-item {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  gap: .8rem;
+  align-items: baseline;
+  padding: 19px 14px;
+  border-bottom: 1px solid var(--a-line);
+}
+.n52b-a-item:first-child { border-top: 1px solid var(--a-line); }
+.n52b-a-item p { margin: 0; line-height: 1.65; font-size: 1rem; }
+.n52b-a-number { font-size: .84rem; font-variant-numeric: tabular-nums; opacity: .7; }
+.n52b-a-item.is-current { color: var(--a-ink); background: var(--a-paper); border-left: 3px solid var(--a-accent); padding-left: 11px; }
+.n52b-a-current-label { display: block; color: var(--a-accent); font-size: .72rem; font-weight: 600; margin-top: 6px; text-transform: uppercase; letter-spacing: .055em; }
+.n52b-a-bottom-link { display: inline-block; margin-top: 24px; }
+@media (max-width: 480px) {
+  .n52b-a-header { align-items: flex-start; flex-direction: column; }
+  .n52b-a-card { min-height: 280px; }
+  .n52b-a-item { gap: .4rem; padding: 16px 10px; }
+  .n52b-a-item.is-current { padding-left: 7px; }
+}
+@media (prefers-color-scheme: dark) {
+  .n52b-affirmations { --a-line: #77796d; --a-paper: #e9e6db; }
+}

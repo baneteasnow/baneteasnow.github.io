@@ -1,0 +1,27 @@
+---
+layout: default
+title: 52 Weeks of Mindful Affirmations
+description: A collection of 52 mindful affirmations to return to throughout the year.
+permalink: /affirmations-all.html
+---
+<link rel="stylesheet" href="{{ '/assets/css/n52b-affirmations.css' | relative_url }}">
+<section class="n52b-affirmations n52b-affirmations--archive" data-affirmation-page="archive">
+  <header class="n52b-a-header">
+    <h1>52 Weeks of Mindful Affirmations</h1>
+    <a class="n52b-a-link" href="{{ '/affirmations.html' | relative_url }}"><span aria-hidden="true">←</span> This week's affirmation</a>
+  </header>
+  <ol class="n52b-a-list">
+    {% for item in site.data.affirmations %}
+    <li class="n52b-a-item" id="week-{{ item.week }}" data-affirmation-week="{{ item.week }}">
+      <span class="n52b-a-number" aria-label="Week {{ item.week }}">{% if item.week < 10 %}0{% endif %}{{ item.week }}</span>
+      <div>
+        <p>{{ item.text | escape }}</p>
+        <span class="n52b-a-current-label" hidden>This week's affirmation</span>
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
+  <a class="n52b-a-link n52b-a-bottom-link" href="{{ '/affirmations.html' | relative_url }}"><span aria-hidden="true">←</span> Back to this week's affirmation</a>
+  <p class="n52b-a-source">A personal adaptation of Intelligent Change’s Mindful Affirmations.</p>
+</section>
+<script src="{{ '/assets/js/n52b-affirmations.js' | relative_url }}" defer></script>
