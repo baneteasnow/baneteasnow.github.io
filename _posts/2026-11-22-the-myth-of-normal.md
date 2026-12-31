@@ -15,7 +15,7 @@ published: true
 posted: 2026-11-22
 tag: "PsychologyMentalLife"
 reread: "no"
-num: "617"
+num: "618"
 image: "/assets/new/the-myth-of-normal.jpg"
 ---
 

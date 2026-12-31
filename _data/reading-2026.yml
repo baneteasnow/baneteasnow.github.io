@@ -1,9 +1,17 @@
 # Next52books — reading archive. Add your real books below.
 # The book records below are EXAMPLES; replace them before publishing.
 year: 2026
-goal: 65
+goal: 60
 books:
-
+  - id: 61
+    month: "Dec"
+    title: "Out On A Limb"
+    author: "Shirley Maclaine"
+    year: 2020
+    pages: 408
+    format: "book"
+    categories: "PsychologyMentalLife"
+    cover: "/assets/new/out-on-a-limb.jpg"
   - id: 60
     month: "Nov"
     title: "Boundaries"

@@ -15,7 +15,7 @@ published: true
 posted: 2026-12-31
 tag: "BiographyLifeStories"
 reread: "no"
-num: "618"
+num: "619"
 image: "/assets/new/out-on-a-limb.jpg"
 ---
 

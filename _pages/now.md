@@ -1,11 +1,11 @@
 ---
 layout: page
 title: şimdi okuduğum kitaplar
-last_modified_at: 2026-12-14
+last_modified_at: 2026-12-31
 published: true
-read: 60
+read: 61
 # Kitap sayısını değiştirirsen bu değeri de güncelle.
-book_count: 8
+book_count: 7
 
 # Kapak için isteğe bağlı: cover1: "/assets/now/dosya.jpg"
 # 1
@@ -57,14 +57,6 @@ format6: reading as a book
 pageread6: 1
 cover6: "/assets/now/gercek-adim-elisabeth.jpg"
 # 7
-booktitle7: "Out on a Limb"
-bookyear7: 2020
-author7: "Shirley Maclaine"
-sayfa7: 408
-format7: reading as a book
-pageread7: 1
-cover7: "/assets/now/out-on-a-limb.jpg"
-# 8
 booktitle7: "Selling Sexy"
 bookyear7: 2026
 author7: "Lauren Sherman, Chantal Fernandez"
