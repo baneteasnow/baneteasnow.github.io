@@ -94,3 +94,27 @@
 @media (prefers-color-scheme: dark) {
   .n52b-affirmations { --a-line: #77796d; --a-paper: #e9e6db; }
 }
+
+/* The card is still unchanged visually; the transparent export opens in a new tab. */
+.n52b-a-card.can-export { margin-bottom: 34px; }
+.n52b-a-export-trigger {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+}
+.n52b-a-export-trigger span {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  font: 400 .82rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: inherit;
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.n52b-a-export-trigger:focus-visible { outline: 2px solid var(--a-accent); outline-offset: 3px; }
