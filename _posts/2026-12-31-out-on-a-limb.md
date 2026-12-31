@@ -1,7 +1,7 @@
 ---
 layout: post
 category: book
-title: "Out On A Limb | Shirley Maclaine  (Kitap)"
+title: "Out On A Limb | Shirley Maclaine (Kitap)"
 kitap: "Out On A Limb"
 tr: "İçimdeki Yolculuk"
 yazar: "Shirley Maclaine"
@@ -11,11 +11,11 @@ goodreads: "https://www.goodreads.com/book/show/110349.Out_on_a_Limb"
 description: ""
 eng: ""
 last_modified_at: 2026-12-31
-published: false
+published: true
 posted: 2026-12-31
 tag: "BiographyLifeStories"
 reread: "no"
-num: ""
+num: "618"
 image: "/assets/new/out-on-a-limb.jpg"
 ---
 
