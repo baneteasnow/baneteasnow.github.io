@@ -22,8 +22,12 @@
 }
 .n52b-affirmations .n52b-a-header h1 {
   margin: 0;
-  font: 500 clamp(25px, 4.4vw, 37px)/1.2 Georgia, 'Times New Roman', serif;
-  color: inherit;
+  font-family: var(--n52b-a-heading-font, inherit);
+  font-size: clamp(1.35rem, 3vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--n52b-a-heading-color, #444);
 }
 .n52b-a-link {
   font-size: 0.88rem;
